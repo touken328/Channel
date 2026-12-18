@@ -18,7 +18,7 @@
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
     background-color: var(--color-bg);
     color: var(--color-txt);
     line-height: 1.5;
@@ -45,7 +45,7 @@ body {
     max-width: 84rem;
     width: 100%;
     color: var(--color-white);
-    font-weight: 800;
+    font-weight: 700;
     font-size: 20px;
     letter-spacing: -0.05em;
     display: flex;
@@ -70,7 +70,7 @@ body {
     color: var(--color-white);
     padding: 8px 14px;
     border-radius: 8px;
-    font-weight: 800;
+    font-weight: 700;
     font-size: 16px;
     cursor: pointer;
     margin-right: 10px;
@@ -89,7 +89,7 @@ body {
     color: var(--color-white);
     padding: 8px 14px;
     border-radius: 8px;
-    font-weight: 800;
+    font-weight: 700;
     font-size: 16px;
     cursor: pointer;
     transition: all 0.15s ease;
@@ -149,7 +149,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-weight: 800;
+    font-weight: 700;
     color: var(--color-txt);
 }
 
@@ -165,7 +165,7 @@ body {
 label {
     display: block;
     font-size: 13px;
-    font-weight: 800;
+    font-weight: 700;
     color: var(--txt-label);
     margin-bottom: 5px;
 }
@@ -223,7 +223,7 @@ textarea {
     border: 1px solid var(--blue-border);
     color: var(--blue-txt);
     font-size: 13px;
-    font-weight: 800;
+    font-weight: 700;
     padding: 6px 10px;
     border-radius: 6px;
     cursor: pointer;
@@ -464,7 +464,7 @@ textarea {
     background-color: var(--tag-bg);
     color: var(--tag-text);
     font-size: 13px;
-    font-weight: 800;
+    font-weight: 700;
     padding: 3px 8px;
     border-radius: 4px;
 }
@@ -488,7 +488,7 @@ textarea {
 
 .board-title {
     font-size: 20px;
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1.38;
     letter-spacing: -0.02em;
     color: var(--text-primary);
@@ -506,7 +506,7 @@ textarea {
 
 .board-author-name {
     color: var(--text-secondary);
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .board-body {
@@ -526,7 +526,7 @@ textarea {
     display: flex;
     align-items: center;
     gap: 16px;
-    font-weight: 800;
+    font-weight: 700;
     font-size: 13px;
     color: var(--text-secondary);
 }
@@ -568,7 +568,7 @@ textarea {
 }
 
 .comment-nick {
-    font-weight: 800;
+    font-weight: 700;
     color: var(--text-secondary);
 }
 
@@ -580,7 +580,7 @@ textarea {
     background-color: var(--author-badge-bg);
     color: var(--author-badge-text);
     font-size: 11px;
-    font-weight: 800;
+    font-weight: 700;
     padding: 3px 5px;
     border-radius: 4px;
     line-height: 1;
