@@ -78,7 +78,7 @@
                             <input type="text" id="opt-board" value="상담판">
                         </div>
                         <div>
-                            <label for="opt-author">작성자 닉네임</label>
+                            <label for="opt-author">닉네임</label>
                             <input type="text" id="opt-author" value="익명">
                         </div>
                     </div>
@@ -396,7 +396,7 @@
                     if (c.isAuthor) {
                         nickHtml = `
                             ${arrowHtml}
-                            <span class="comment-nick">익명</span>
+                            <span class="comment-nick">${escapeHtml(authorNick)}</span>
                             <span class="author-badge">작성자</span>
                         `;
                     } else {
