@@ -6,27 +6,27 @@
     <title>남사챈 메이커</title>
     <!-- html2canvas CDN (PNG 저장용) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-	<link REL="STYLESHEET" TYPE="text/css" href="style.css">
+    <link rel="stylesheet" type="text/css" href="style.css">
 </head>
 <body>
 
     <!-- 상단 헤더 -->
     <header class="app-header">
         <div class="app-header2">
-        <div class="app-logo">🗡️ 도검남사 익명 커뮤니티 : 남사챈</div>
-        <div class="ratio-row">
-            <button type="button" id="btn-download" class="btn-primary">이미지로 저장 (PNG)</button>
-			<button type="button" id="btn-load-example" class="btn-outline">초기화</button>
-        </div>
+            <div class="app-logo">🗡️ 도검남사 익명 커뮤니티 : 남사챈</div>
+            <div class="ratio-row header-actions">
+                <button type="button" id="btn-download" class="btn-primary">이미지로 저장 (PNG)</button>
+                <button type="button" id="btn-load-example" class="btn-outline">예시 불러오기</button>
+            </div>
         </div>
     </header>
 
     <!-- 메인 레이아웃 -->
     <main class="main-container">
-        
+
         <!-- 좌측: 입력 및 설정 패널 -->
         <section class="panel-stack">
-            
+
             <!-- 내용 입력 카드 -->
             <div class="card">
                 <div class="card-header">
@@ -57,15 +57,15 @@
                     <div>
                         <label>테마 선택</label>
                         <div class="theme-grid">
-                            <button type="button" class="theme-btn active" data-theme="theme-light">
+                            <button type="button" class="theme-btn active" data-theme="theme-light" aria-pressed="true">
                                 <span class="theme-dot" style="background:#ffffff;"></span>
                                 <span>모던 화이트</span>
                             </button>
-                            <button type="button" class="theme-btn" data-theme="theme-everytime">
+                            <button type="button" class="theme-btn" data-theme="theme-everytime" aria-pressed="false">
                                 <span class="theme-dot" style="background:#c62917;"></span>
                                 <span>심플 컬러</span>
                             </button>
-                            <button type="button" class="theme-btn" data-theme="theme-dark">
+                            <button type="button" class="theme-btn" data-theme="theme-dark" aria-pressed="false">
                                 <span class="theme-dot" style="background:#1e1e20;"></span>
                                 <span>다크 모드</span>
                             </button>
@@ -82,29 +82,30 @@
                             <input type="text" id="opt-author" value="익명">
                         </div>
                     </div>
+
                     <div class="form-grid-2">
                         <div>
                             <label for="opt-time">작성시간</label>
                             <input type="text" id="opt-time" value="방금 전">
                         </div>
-                        <div class="form-grid-2">
+                        <div class="form-grid-2 inner-grid">
                             <div>
                                 <label for="opt-views">조회수</label>
-                                <input type="number" id="opt-views" min="0" value="1240">
+                                <input type="number" id="opt-views" min="0" inputmode="numeric" value="1240">
                             </div>
                             <div>
                                 <label for="opt-likes">공감수</label>
-                                <input type="number" id="opt-likes" min="0" value="148">
+                                <input type="number" id="opt-likes" min="0" inputmode="numeric" value="148">
                             </div>
                         </div>
-						<!-- 메타 정보 헤더 + 랜덤 버튼 -->
-						<div>
-							<button type="button" id="btn-randomize-meta" class="btn-random">🎲 작성시간·수치 랜덤 생성</button>
-						</div>
-						<div class="ratio-row">
-							<span id="like-ratio-display" class="ratio-badge is-valid">공감 비율: 11.9%</span>
-						</div>
                     </div>
+
+                    <!-- P0 #2 수정: 랜덤 버튼 + 공감 비율을 별도 row로 분리 -->
+                    <div class="meta-action-row">
+                        <button type="button" id="btn-randomize-meta" class="btn-random">🎲 작성시간·수치 랜덤 생성</button>
+                        <span id="like-ratio-display" class="ratio-badge is-valid">공감 비율: 11.9%</span>
+                    </div>
+
                     <label class="checkbox-label">
                         <input type="checkbox" id="opt-numbering" checked>
                         <span>일반 댓글에 번호 붙이기 (익명1, 익명2...)</span>
@@ -149,8 +150,8 @@
         </section>
     </main>
 
-    <!-- 토스트 알림 -->
-    <div id="toast">알림</div>
+    <!-- 토스트 알림 (P3 접근성: role/aria-live 추가) -->
+    <div id="toast" role="status" aria-live="polite">알림</div>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
@@ -171,7 +172,7 @@
 ㄴ 이런 기만자도 주인이랑 연애를 하는데...
 ㄴ 상담판 삼진아웃제 도입해야 한다 제발 차단 좀`;
 
-            // DOM 요소 참조 (HTML ID와 100% 일치)
+            // DOM 요소 참조
             const inputContent = document.getElementById('input-content');
             const optBoard = document.getElementById('opt-board');
             const optAuthor = document.getElementById('opt-author');
@@ -219,10 +220,17 @@
                     .replace(/'/g, '&#39;');
             }
 
+            // P2 #6: 음수 방어 클램프
+            function readNonNegInt(inputEl) {
+                const n = parseInt(inputEl.value, 10);
+                if (!Number.isFinite(n) || n < 0) return 0;
+                return n;
+            }
+
             // 조회수 대비 공감수 비율(%) 실시간 표시
             function updateRatioBadge() {
-                const views = parseInt(optViews.value, 10) || 0;
-                const likes = parseInt(optLikes.value, 10) || 0;
+                const views = readNonNegInt(optViews);
+                const likes = readNonNegInt(optLikes);
 
                 if (views <= 0) {
                     likeRatioDisplay.textContent = '공감 비율: 0.0%';
@@ -242,7 +250,6 @@
 
             // 작성시간, 조회수, 공감수 생성
             function randomizeMeta() {
-                // 1) 작성시간 랜덤: 'N분 전', 'N시간 전', 'MM/DD HH:mm'
                 const mode = Math.random();
                 if (mode < 0.2) {
                     const mins = Math.floor(Math.random() * 58) + 1;
@@ -261,10 +268,7 @@
                     optTime.value = `${mm}/${dd} ${hh}:${min}`;
                 }
 
-                // 2) 조회수 랜덤: 100 ~ 5,000
                 const views = Math.floor(Math.random() * 4899) + 100;
-
-                // 3) 공감수 랜덤: 조회수의 1% ~ 20% 사이
                 const minLikes = Math.ceil(views * 0.01);
                 const maxLikes = Math.floor(views * 0.20);
                 const likes = Math.floor(Math.random() * (maxLikes - minLikes + 1)) + minLikes;
@@ -276,7 +280,10 @@
                 showToast('작성시간·조회수·공감수가 랜덤 생성되었습니다.');
             }
 
-            // 입력 텍스트 파싱 및 미리보기 렌더링
+            // P3 #10: 자모 유니코드 방어 (ㄴ U+3134, ᄂ U+1102, └ U+2514)
+            const REPLY_RE = /^(?:[\u3134\u1102]\s*[\u3134\u1102]|\u2514\s*\u2514)\s*(.*)$/;
+            const COMMENT_RE = /^(?:[\u3134\u1102]|\u2514)\s*(.*)$/;
+
             function parseBoardText(rawText) {
                 const lines = rawText.split(/\r?\n/);
                 let title = '';
@@ -289,16 +296,24 @@
                     const originalLine = lines[i];
                     const trimmed = originalLine.trim();
 
-                    // 덧글 또는 대댓글 시작 판별 (ㄴ, ㄴㄴ)
-                    const replyMatch = trimmed.match(/^(ㄴ\s*ㄴ|ㄴㄴ|└\s*└)\s*(.*)$/);
-                    const commentMatch = !replyMatch ? trimmed.match(/^(ㄴ|└)\s*(.*)$/) : null;
+                    let isReply = false;
+                    let content = null;
 
-                    if (replyMatch || commentMatch) {
+                    const replyMatch = trimmed.match(REPLY_RE);
+                    if (replyMatch) {
+                        isReply = true;
+                        content = replyMatch[1].trim();
+                    } else {
+                        const commentMatch = trimmed.match(COMMENT_RE);
+                        if (commentMatch) {
+                            isReply = false;
+                            content = commentMatch[1].trim();
+                        }
+                    }
+
+                    if (content !== null) {
                         inComments = true;
-                        const isReply = Boolean(replyMatch);
-                        let content = (replyMatch ? replyMatch[2] : commentMatch[2]).trim();
 
-                        // 작성자: / 글쓴이: 판별
                         const authorMatch = content.match(/^(작성자|글쓴이)\s*[:：]\s*(.*)$/);
                         let isAuthor = false;
                         if (authorMatch) {
@@ -306,15 +321,10 @@
                             content = authorMatch[2];
                         }
 
-                        comments.push({
-                            isReply,
-                            isAuthor,
-                            content
-                        });
+                        comments.push({ isReply, isAuthor, content });
                         continue;
                     }
 
-                    // 아직 덧글 영역 진입 전
                     if (!inComments) {
                         if (!foundTitle) {
                             if (trimmed !== '') {
@@ -322,28 +332,17 @@
                                 foundTitle = true;
                             }
                         } else {
-                            // 본문 (빈 줄과 줄바꿈 그대로 보존)
                             bodyLines.push(originalLine);
                         }
                     } else if (trimmed !== '' && comments.length > 0) {
-                        // 덧글 다음 줄에 기호 없이 텍스트가 이어지면 직전 덧글의 다음 줄로 병합
                         comments[comments.length - 1].content += '\n' + originalLine;
                     }
                 }
 
-                // 본문 앞뒤의 불필요한 빈 줄 정리 (중간 빈 줄은 유지)
-                while (bodyLines.length > 0 && bodyLines[0].trim() === '') {
-                    bodyLines.shift();
-                }
-                while (bodyLines.length > 0 && bodyLines[bodyLines.length - 1].trim() === '') {
-                    bodyLines.pop();
-                }
+                while (bodyLines.length > 0 && bodyLines[0].trim() === '') bodyLines.shift();
+                while (bodyLines.length > 0 && bodyLines[bodyLines.length - 1].trim() === '') bodyLines.pop();
 
-                return {
-                    title,
-                    body: bodyLines.join('\n'),
-                    comments
-                };
+                return { title, body: bodyLines.join('\n'), comments };
             }
 
             function renderPreview() {
@@ -352,11 +351,11 @@
                 const boardName = optBoard.value.trim() || '상담판';
                 const authorNick = optAuthor.value.trim() || '익명';
                 const timeText = optTime.value.trim() || '방금 전';
-                const viewsVal = optViews.value.trim() || '0';
-                const likesVal = optLikes.value.trim() || '0';
+                // P2 #6: 음수 입력 방어
+                const viewsVal = String(readNonNegInt(optViews));
+                const likesVal = String(readNonNegInt(optLikes));
                 const useNumbering = optNumbering.checked;
 
-                // 메타 정보 및 제목/본문 출력 (escapeHtml로 안전하게 출력)
                 previewBoard.textContent = boardName;
                 previewAuthor.textContent = authorNick;
                 previewTime.textContent = timeText;
@@ -371,7 +370,6 @@
 
                 updateRatioBadge();
 
-                // 덧글 렌더링
                 if (comments.length === 0) {
                     previewComments.innerHTML = '<div class="empty-comments">아직 작성된 댓글이 없습니다.</div>';
                     return;
@@ -411,58 +409,100 @@
                 previewComments.innerHTML = htmlParts.join('');
             }
 
-            // 테마 전환 이벤트
+            // P3 #19: aria-pressed 동기화
             themeBtns.forEach((btn) => {
                 btn.addEventListener('click', () => {
                     const targetTheme = btn.dataset.theme;
                     captureArea.classList.remove('theme-light', 'theme-everytime', 'theme-dark');
                     captureArea.classList.add(targetTheme);
 
-                    themeBtns.forEach((b) => b.classList.remove('active'));
+                    themeBtns.forEach((b) => {
+                        b.classList.remove('active');
+                        b.setAttribute('aria-pressed', 'false');
+                    });
                     btn.classList.add('active');
+                    btn.setAttribute('aria-pressed', 'true');
                 });
             });
 
-            // PNG 이미지 저장 (html2canvas scale: 2)
+            // P1 #8, #9: 웹폰트 로딩 대기 + 이모지/배경 안정화 캡처
             btnDownload.addEventListener('click', async () => {
                 try {
                     if (typeof html2canvas === 'undefined') {
                         showToast('이미지 변환 라이브러리를 불러오지 못했습니다.');
                         return;
                     }
+
+                    // 웹폰트 로딩 완료 대기 (실패해도 진행)
+                    if (document.fonts && document.fonts.ready) {
+                        try { await document.fonts.ready; } catch (_) { /* noop */ }
+                    }
+
                     showToast('고해상도 PNG 이미지를 생성 중입니다...');
+
+                    // 캡처 중 레이아웃/그림자 흔들림 방지용 임시 클래스
+                    captureArea.classList.add('is-capturing');
+
+                    // 테마에 맞는 배경색 지정 (투명 모서리 방지)
+                    const style = getComputedStyle(captureArea);
+                    const bgColor = style.backgroundColor || '#ffffff';
+
                     const canvas = await html2canvas(captureArea, {
                         scale: 2,
                         useCORS: true,
-                        backgroundColor: null
+                        backgroundColor: bgColor,
+                        logging: false,
+                        // html2canvas가 지원 못 하는 이모지 폰트 폴백을 안정화
+                        onclone: (clonedDoc) => {
+                            const cloned = clonedDoc.getElementById('capture-area');
+                            if (cloned) cloned.classList.add('is-capturing');
+                        }
                     });
+
+                    captureArea.classList.remove('is-capturing');
+
+                    // P3 #21: 파일명 fallback 정확히 처리
+                    const rawTitle = (previewTitle.textContent || '').trim();
+                    const safeName = (rawTitle && rawTitle !== '제목을 입력하세요')
+                        ? rawTitle.slice(0, 15).replace(/[^가-힣a-zA-Z0-9]/g, '_')
+                        : '게시글';
+
                     const link = document.createElement('a');
-                    const rawTitle = (previewTitle.textContent || '게시글').slice(0, 15).replace(/[^가-힣a-zA-Z0-9]/g, '_');
-                    link.download = `${rawTitle}_캡처.png`;
+                    link.download = `${safeName || '게시글'}_캡처.png`;
                     link.href = canvas.toDataURL('image/png');
                     link.click();
+
                     showToast('PNG 이미지가 저장되었습니다!');
                 } catch (error) {
+                    captureArea.classList.remove('is-capturing');
                     console.error(error);
                     showToast('이미지 저장 중 오류가 발생했습니다.');
                 }
             });
 
-            // 버튼 이벤트 연결
             btnRandomizeMeta.addEventListener('click', randomizeMeta);
             btnLoadExample.addEventListener('click', () => {
                 inputContent.value = DEFAULT_EXAMPLE;
                 renderPreview();
-                showToast('초기화했습니다.');
+                showToast('예시 텍스트를 불러왔습니다.');
             });
 
-            // 실시간 입력/변경 이벤트 연결
+            // P0 #3: input/change 중복 바인딩 제거, rAF로 throttle
+            let rafPending = false;
+            function scheduleRender() {
+                if (rafPending) return;
+                rafPending = true;
+                requestAnimationFrame(() => {
+                    rafPending = false;
+                    renderPreview();
+                });
+            }
+
             [inputContent, optBoard, optAuthor, optTime, optViews, optLikes, optNumbering].forEach((el) => {
-                el.addEventListener('input', renderPreview);
-                el.addEventListener('change', renderPreview);
+                el.addEventListener('input', scheduleRender);
             });
 
-            // 초기 실행: 예시 텍스트 세팅 + 메타 랜덤 생성 + 즉시 렌더링
+            // 초기 실행
             inputContent.value = DEFAULT_EXAMPLE;
             randomizeMeta();
         });
