@@ -1,0 +1,564 @@
+
+        /* ===== 기본 리셋 및 공통 스타일 ===== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+		:root {
+			--color-dark: #0f172a; --color-txt: #1f2937;
+			--color-bg: #f4f3f6; --color-white: #ffffff;
+			--color-mute: #D8DDE2;
+			--btn-border: #cbd5e1; --btn-txt: #334155;
+			--txt-label: #676774;
+			--blue-bg: #eff6ff;
+			--blue-border: #bfdbfe; --blue-txt: #1d4ed8; --blue-hover: #dbeafe;
+			--green-bg: #ecfdf5; --green-border: #a7f3d0; --green-txt: #047857;
+			--yellow-bg: #fffbeb; --yellow-border: #fde68a; --yellow-txt: #b45309;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", sans-serif;
+			background-color: var(--color-bg);
+			color: var(--color-txt);
+            line-height: 1.5;
+            font-size: 15px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== 상단 헤더 ===== */
+        .app-header {
+            background-color: var(--color-dark);
+            border-bottom: 1px solid var(--color-mute);
+            display: flex;
+            position: sticky;
+            justify-content: center;
+            height: 64px;
+            z-index: 30;
+            top: 0;
+            padding: 0 20px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+        }
+        .app-header2 {
+            max-width: 84rem;
+            width: 100%;
+			color: var(--color-white);
+            font-weight: 800;
+			font-size: 20px;
+            letter-spacing: -0.05em;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .app-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background-color: #e11d48;
+            border: none;
+            color: var(--color-white);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 15px;
+            cursor: pointer;
+            margin-right: 10px;
+            transition: all 0.15s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #ef315b;
+        }
+
+        .btn-outline {
+            background-color: #334155;
+            border: none;
+            color: var(--btn-white);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-outline:hover {
+            background-color: #46556b;
+        }
+
+        /* ===== 메인 2단 레이아웃 ===== */
+        .main-container {
+            max-width: 84rem;
+            width: 100%;
+            margin: 0 auto;
+            padding: 24px 0px;
+            display: grid;
+            grid-template-columns: 480px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        @media (max-width: 960px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== 좌측 패널 카드 ===== */
+        .panel-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .card {
+            background-color: var(--color-white);
+            border: 1px solid var(--color-mute);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--color-mute);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 800;
+            color: var(--color-txt);
+        }
+
+        .card-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* ===== 폼 요소 ===== */
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--txt-label);
+            margin-bottom: 5px;
+        }
+
+        textarea, input[type="text"], input[type="number"] {
+            width: 100%;
+            border: 1px solid var(--btn-border);
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-family: inherit;
+            color: var(--color-dark);
+            background-color: var(--color-white);
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+
+        textarea:focus, input[type="text"]:focus, input[type="number"]:focus {
+            outline: none;
+            border-color: var(--blue-border);
+            background-color: var(--blue-bg);
+        }
+
+        textarea {
+            resize: vertical;
+            background-color: var(--color-bg);
+            min-height: 360px;
+            line-height: 1.5;
+        }
+
+        .guide-box {
+            background-color: var(--yellow-bg);
+            border: 1px solid var(--yellow-border);
+            color: var(--yellow-txt);
+            border-radius: 8px;
+            padding: 11px 13px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .guide-box ul {
+            margin-top: 4px;
+            padding-left: 16px;
+        }
+
+        .btn-random {
+            background-color: var(--blue-bg);
+            border: 1px solid var(--blue-border);
+            color: var(--blue-txt);
+            font-size: 13px;
+            font-weight: 800;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-random:hover {
+            background-color: var(--blue-hover);
+        }
+
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .ratio-row {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .ratio-badge {
+            font-size: 13px;
+            font-weight: 500;
+            padding: 3px 9px;
+            border-radius: 4px;
+            border: 1px solid var(--color-mute);
+            background-color: #f1f5f9;
+            color: var(--txt-label);
+        }
+
+        .ratio-badge.is-valid {
+            background-color: var(--green-bg);
+            border-color: var(--green-border);
+            color: var(--green-txt);
+        }
+
+        .ratio-badge.is-out {
+            background-color: var(--yellow-bg);
+            border-color: var(--yellow-border);
+            color: var(--yellow-txt);
+        }
+
+        /* ===== 테마 버튼 ===== */
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .theme-btn {
+            border: 1px solid var(--btn-border);
+            background-color: var(--color-white);
+            color: var(--btn-txt);
+            border-radius: 8px;
+            padding: 9px 6px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+        }
+
+        .theme-btn:hover {
+            background-color: var(--color-bg);
+        }
+
+        .theme-btn.active {
+            border: 2px solid var(--blue-border);
+            background-color: var(--blue-bg);
+            color: var(--blue-txt);
+        }
+
+        .theme-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 0, 0, 0.15);
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            color: var(--btn-txt);
+            cursor: pointer;
+            margin-bottom: 0;
+        }
+
+        /* ===== 우측 미리보기 영역 ===== */
+        .preview-column {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            position: sticky;
+            top: 76px;
+        }
+
+        .preview-stage {
+            background-color: var(--color-mute);
+            border: 1px solid var(--btn-border);
+            border-radius: 16px;
+            padding: 24px 16px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            overflow-x: auto;
+        }
+
+        /* ===== 실제 캡처되는 게시판 테마 스타일 ===== */
+        .board-card {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-board);
+            color: var(--text-primary);
+        }
+
+        /* 테마 1: 모던 화이트 */
+        .theme-light {
+            --bg-board: var(--color-white);
+            --border-color: #e5e7eb;
+            --text-primary: #111827;
+            --text-secondary: #4b5563;
+            --text-muted: #9ca3af;
+            --tag-bg: #f3f4f6;
+            --tag-text: #374151;
+            --comment-bg: #fafafa;
+            --comment-border: #eceef1;
+            --author-bg: var(--blue-bg);
+            --author-border: var(--blue-border);
+            --author-name: var(--blue-txt);
+            --author-badge-bg: #2563eb;
+            --author-badge-text: var(--color-white);
+            --accent-color: #2563eb;
+        }
+
+        /* 테마 2: 심플 컬러 */
+        .theme-everytime {
+            --bg-board: var(--color-white);
+            --border-color: #e6e6e6;
+            --text-primary: #292929;
+            --text-secondary: #444444;
+            --text-muted: #a6a6a6;
+            --tag-bg: #fdf2f2;
+            --tag-text: #c62917;
+            --comment-bg: var(--color-white);
+            --comment-border: #ededed;
+            --author-bg: #f0fbfc;
+            --author-border: #c5e8ec;
+            --author-name: #0ca5af;
+            --author-badge-bg: #0ca5af;
+            --author-badge-text: var(--color-white);
+            --accent-color: #c62917;
+        }
+
+        /* 테마 3: 다크 모드 */
+        .theme-dark {
+            --bg-board: #1e1e20;
+            --border-color: #323236;
+            --text-primary: #f4f4f5;
+            --text-secondary: #d4d4d8;
+            --text-muted: #8a8a93;
+            --tag-bg: #2f2f35;
+            --tag-text: #e4e4e7;
+            --comment-bg: #252529;
+            --comment-border: #323236;
+            --author-bg: #332c1b;
+            --author-border: #594924;
+            --author-name: #fbbf24;
+            --author-badge-bg: #d97706;
+            --author-badge-text: var(--color-white);
+            --accent-color: #fbbf24;
+        }
+
+        /* ===== 게시판 내부 구성 ===== */
+        .board-header {
+            padding: 20px 20px 14px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .board-meta-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .board-tag {
+            background-color: var(--tag-bg);
+            color: var(--tag-text);
+            font-size: 13px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+
+        .board-stats {
+            font-size: 13px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .board-stats strong {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .board-stats strong.accent {
+            color: var(--accent-color);
+        }
+
+        .board-title {
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1.38;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            word-break: break-word;
+        }
+
+        .board-author-row {
+            margin-top: 10px;
+            font-size: 13px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .board-author-name {
+            color: var(--text-secondary);
+            font-weight: 800;
+        }
+
+        .board-body {
+            padding: 22px 20px;
+            line-height: 1.7;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            white-space: pre-wrap;
+            word-break: break-word;
+            min-height: 70px;
+        }
+
+        .board-reaction-bar {
+            padding: 11px 20px;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .comments-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .comment-row {
+            background-color: var(--comment-bg);
+            border-bottom: 1px solid var(--comment-border);
+            padding: 12px 20px;
+        }
+
+        .comment-row:last-child {
+            border-bottom: none;
+        }
+
+        .comment-row.is-author {
+            background-color: var(--author-bg);
+            border-bottom-color: var(--author-border);
+        }
+
+        .comment-row.is-reply {
+            padding-left: 40px;
+        }
+
+        .comment-nick-line {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        .reply-arrow {
+            color: var(--text-muted);
+            line-height: 1;
+        }
+
+        .comment-nick {
+            font-weight: 800;
+            color: var(--text-secondary);
+        }
+
+        .comment-row.is-author .comment-nick {
+            color: var(--author-name);
+        }
+
+        .author-badge {
+            background-color: var(--author-badge-bg);
+            color: var(--author-badge-text);
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 5px;
+            border-radius: 4px;
+            line-height: 1;
+        }
+
+        .comment-text {
+            line-height: 1.5;
+            color: var(--text-primary);
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .comment-row.is-reply .comment-text {
+            padding-left: 18px;
+        }
+
+        .empty-comments {
+            padding: 24px 20px;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        .helper-caption {
+            text-align: center;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        /* ===== 토스트 알림 ===== */
+        #toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translate(-50%, 14px);
+            background-color: var(--color-dark);
+            color: var(--color-white);
+            font-weight: 500;
+            padding: 10px 18px;
+            border-radius: 999px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 999;
+        }
+
+        #toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }

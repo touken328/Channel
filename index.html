@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>남사챈 메이커</title>
+    <!-- html2canvas CDN (PNG 저장용) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+	<link REL="STYLESHEET" TYPE="text/css" href="style.css">
+</head>
+<body>
+
+    <!-- 상단 헤더 -->
+    <header class="app-header">
+        <div class="app-header2">
+        <div class="app-logo">🗡️ 도검남사 익명 커뮤니티 : 남사챈</div>
+        <div class="ratio-row">
+            <button type="button" id="btn-download" class="btn-primary">이미지로 저장 (PNG)</button>
+			<button type="button" id="btn-load-example" class="btn-outline">초기화</button>
+        </div>
+        </div>
+    </header>
+
+    <!-- 메인 레이아웃 -->
+    <main class="main-container">
+        
+        <!-- 좌측: 입력 및 설정 패널 -->
+        <section class="panel-stack">
+            
+            <!-- 내용 입력 카드 -->
+            <div class="card">
+                <div class="card-header">
+                    <span>✒️ 내용 입력</span>
+                    <span class="ratio-badge is-valid">실시간 연동</span>
+                </div>
+                <div class="card-body">
+                    <textarea id="input-content" placeholder="제목&#10;본문 내용&#10;&#10;ㄴ 덧글 내용&#10;ㄴ 작성자: 작성자 덧글 내용"></textarea>
+                    <div class="guide-box">
+                        <strong>입력 규칙 안내</strong>
+                        <ul>
+                            <li>첫째 줄(빈 줄 제외) = <strong>제목</strong></li>
+                            <li><strong>ㄴ</strong> 또는 <strong>ㄴㄴ</strong>이 나오기 전까지 = <strong>본문</strong> (빈 줄 유지)</li>
+                            <li><strong>ㄴ</strong>으로 시작 = 덧글 / <strong>ㄴㄴ</strong>으로 시작 = 대댓글(↳)</li>
+                            <li><strong>작성자:</strong> or <strong>글쓴이:</strong>로 시작 = 작성자 강조 배지</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 옵션 및 테마 카드 -->
+            <div class="card">
+                <div class="card-header">
+                    <span>⚙️ 게시판 테마 & 정보</span>
+                </div>
+                <div class="card-body">
+                    <!-- 테마 선택 -->
+                    <div>
+                        <label>테마 선택</label>
+                        <div class="theme-grid">
+                            <button type="button" class="theme-btn active" data-theme="theme-light">
+                                <span class="theme-dot" style="background:#ffffff;"></span>
+                                <span>모던 화이트</span>
+                            </button>
+                            <button type="button" class="theme-btn" data-theme="theme-everytime">
+                                <span class="theme-dot" style="background:#c62917;"></span>
+                                <span>심플 컬러</span>
+                            </button>
+                            <button type="button" class="theme-btn" data-theme="theme-dark">
+                                <span class="theme-dot" style="background:#1e1e20;"></span>
+                                <span>다크 모드</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div>
+                            <label for="opt-board">게시판 이름</label>
+                            <input type="text" id="opt-board" value="상담판">
+                        </div>
+                        <div>
+                            <label for="opt-author">작성자 닉네임</label>
+                            <input type="text" id="opt-author" value="익명">
+                        </div>
+                    </div>
+                    <div class="form-grid-2">
+                        <div>
+                            <label for="opt-time">작성시간</label>
+                            <input type="text" id="opt-time" value="방금 전">
+                        </div>
+                        <div class="form-grid-2">
+                            <div>
+                                <label for="opt-views">조회수</label>
+                                <input type="number" id="opt-views" min="0" value="1240">
+                            </div>
+                            <div>
+                                <label for="opt-likes">공감수</label>
+                                <input type="number" id="opt-likes" min="0" value="148">
+                            </div>
+                        </div>
+						<!-- 메타 정보 헤더 + 랜덤 버튼 -->
+						<div>
+							<button type="button" id="btn-randomize-meta" class="btn-random">🎲 작성시간·수치 랜덤 생성</button>
+						</div>
+						<div class="ratio-row">
+							<span id="like-ratio-display" class="ratio-badge is-valid">공감 비율: 11.9%</span>
+						</div>
+                    </div>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="opt-numbering" checked>
+                        <span>일반 댓글에 번호 붙이기 (익명1, 익명2...)</span>
+                    </label>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- 우측: 미리보기 및 저장 -->
+        <section class="preview-column">
+            <div class="preview-stage">
+                <!-- 캡처 대상 영역 -->
+                <article id="capture-area" class="board-card theme-light">
+                    <div class="board-header">
+                        <div class="board-meta-top">
+                            <span id="preview-board" class="board-tag">상담판</span>
+                            <div class="board-stats">
+                                <span>조회 <strong id="preview-views">1240</strong></span>
+                                <span>·</span>
+                                <span>공감 <strong id="preview-likes" class="accent">148</strong></span>
+                            </div>
+                        </div>
+                        <h1 id="preview-title" class="board-title">제목을 입력하세요</h1>
+                        <div class="board-author-row">
+                            <span id="preview-author" class="board-author-name">익명</span>
+                            <span>·</span>
+                            <span id="preview-time">방금 전</span>
+                        </div>
+                    </div>
+
+                    <div id="preview-body" class="board-body">본문 내용을 입력하세요.</div>
+
+                    <div class="board-reaction-bar">
+                        <span>👍 <span id="preview-likes-btn">148</span></span>
+                        <span>💬 댓글 <span id="preview-comment-count">0</span></span>
+                    </div>
+
+                    <div id="preview-comments" class="comments-list"></div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- 토스트 알림 -->
+    <div id="toast">알림</div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 초기화 텍스트
+            const DEFAULT_EXAMPLE = `주인에게 선물을 받았습니다만...
+이런 선물을 받아보는 게 처음이라서, 답례품으로 뭘 드려야 할지 모르겠습니다
+
+ㄴ 꽃이나 케이크 정도가 무난하지
+ㄴ 얼마짜린데? 약간 더 비싼 걸 주는 게 좋아
+ㄴㄴ 작성자: 찾아보니 발부 자체는 무료라고 합니다
+ㄴ 공짜로 받은 물건이면 굳이 답례 안 해도 될 텐데
+ㄴ 발부? 뭘 받았길래?
+ㄴ 작성자: 혼인신고서 입니다
+ㄴㄴ ……
+ㄴㄴ ㅋ? ㅋㅋ;;
+ㄴㄴ 기만자가 또
+ㄴ 도와주려고 케이크 가격 검색 중이었는데 현타와서 못하겠다
+ㄴ 이런 기만자도 주인이랑 연애를 하는데...
+ㄴ 상담판 삼진아웃제 도입해야 한다 제발 차단 좀`;
+
+            // DOM 요소 참조 (HTML ID와 100% 일치)
+            const inputContent = document.getElementById('input-content');
+            const optBoard = document.getElementById('opt-board');
+            const optAuthor = document.getElementById('opt-author');
+            const optTime = document.getElementById('opt-time');
+            const optViews = document.getElementById('opt-views');
+            const optLikes = document.getElementById('opt-likes');
+            const optNumbering = document.getElementById('opt-numbering');
+            const likeRatioDisplay = document.getElementById('like-ratio-display');
+            const btnRandomizeMeta = document.getElementById('btn-randomize-meta');
+            const btnLoadExample = document.getElementById('btn-load-example');
+            const btnDownload = document.getElementById('btn-download');
+            const themeBtns = document.querySelectorAll('.theme-btn');
+            const captureArea = document.getElementById('capture-area');
+            const toastEl = document.getElementById('toast');
+
+            const previewBoard = document.getElementById('preview-board');
+            const previewTitle = document.getElementById('preview-title');
+            const previewAuthor = document.getElementById('preview-author');
+            const previewTime = document.getElementById('preview-time');
+            const previewViews = document.getElementById('preview-views');
+            const previewLikes = document.getElementById('preview-likes');
+            const previewLikesBtn = document.getElementById('preview-likes-btn');
+            const previewBody = document.getElementById('preview-body');
+            const previewComments = document.getElementById('preview-comments');
+            const previewCommentCount = document.getElementById('preview-comment-count');
+
+            let toastTimer = null;
+
+            function showToast(message) {
+                toastEl.textContent = message;
+                toastEl.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastEl.classList.remove('show');
+                }, 2200);
+            }
+
+            // XSS 방지 이스케이프
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            // 조회수 대비 공감수 비율(%) 실시간 표시
+            function updateRatioBadge() {
+                const views = parseInt(optViews.value, 10) || 0;
+                const likes = parseInt(optLikes.value, 10) || 0;
+
+                if (views <= 0) {
+                    likeRatioDisplay.textContent = '공감 비율: 0.0%';
+                    likeRatioDisplay.className = 'ratio-badge';
+                    return;
+                }
+
+                const ratio = (likes / views) * 100;
+                likeRatioDisplay.textContent = `공감 비율: ${ratio.toFixed(1)}%`;
+
+                if (ratio >= 5 && ratio <= 20) {
+                    likeRatioDisplay.className = 'ratio-badge is-valid';
+                } else {
+                    likeRatioDisplay.className = 'ratio-badge is-out';
+                }
+            }
+
+            // 작성시간, 조회수, 공감수 생성
+            function randomizeMeta() {
+                // 1) 작성시간 랜덤: 'N분 전', 'N시간 전', 'MM/DD HH:mm'
+                const mode = Math.random();
+                if (mode < 0.2) {
+                    const mins = Math.floor(Math.random() * 58) + 1;
+                    optTime.value = `${mins}분 전`;
+                } else if (mode < 0.75) {
+                    const hours = Math.floor(Math.random() * 22) + 1;
+                    optTime.value = `${hours}시간 전`;
+                } else {
+                    const now = new Date();
+                    const pastMs = now.getTime() - (Math.floor(Math.random() * 60 * 72) + 60) * 60 * 1000;
+                    const past = new Date(pastMs);
+                    const mm = String(past.getMonth() + 1).padStart(2, '0');
+                    const dd = String(past.getDate()).padStart(2, '0');
+                    const hh = String(past.getHours()).padStart(2, '0');
+                    const min = String(past.getMinutes()).padStart(2, '0');
+                    optTime.value = `${mm}/${dd} ${hh}:${min}`;
+                }
+
+                // 2) 조회수 랜덤: 100 ~ 5,000
+                const views = Math.floor(Math.random() * 4899) + 100;
+
+                // 3) 공감수 랜덤: 조회수의 1% ~ 20% 사이
+                const minLikes = Math.ceil(views * 0.01);
+                const maxLikes = Math.floor(views * 0.20);
+                const likes = Math.floor(Math.random() * (maxLikes - minLikes + 1)) + minLikes;
+
+                optViews.value = views;
+                optLikes.value = likes;
+
+                renderPreview();
+                showToast('작성시간·조회수·공감수가 랜덤 생성되었습니다.');
+            }
+
+            // 입력 텍스트 파싱 및 미리보기 렌더링
+            function parseBoardText(rawText) {
+                const lines = rawText.split(/\r?\n/);
+                let title = '';
+                const bodyLines = [];
+                const comments = [];
+                let foundTitle = false;
+                let inComments = false;
+
+                for (let i = 0; i < lines.length; i++) {
+                    const originalLine = lines[i];
+                    const trimmed = originalLine.trim();
+
+                    // 덧글 또는 대댓글 시작 판별 (ㄴ, ㄴㄴ)
+                    const replyMatch = trimmed.match(/^(ㄴ\s*ㄴ|ㄴㄴ|└\s*└)\s*(.*)$/);
+                    const commentMatch = !replyMatch ? trimmed.match(/^(ㄴ|└)\s*(.*)$/) : null;
+
+                    if (replyMatch || commentMatch) {
+                        inComments = true;
+                        const isReply = Boolean(replyMatch);
+                        let content = (replyMatch ? replyMatch[2] : commentMatch[2]).trim();
+
+                        // 작성자: / 글쓴이: 판별
+                        const authorMatch = content.match(/^(작성자|글쓴이)\s*[:：]\s*(.*)$/);
+                        let isAuthor = false;
+                        if (authorMatch) {
+                            isAuthor = true;
+                            content = authorMatch[2];
+                        }
+
+                        comments.push({
+                            isReply,
+                            isAuthor,
+                            content
+                        });
+                        continue;
+                    }
+
+                    // 아직 덧글 영역 진입 전
+                    if (!inComments) {
+                        if (!foundTitle) {
+                            if (trimmed !== '') {
+                                title = trimmed;
+                                foundTitle = true;
+                            }
+                        } else {
+                            // 본문 (빈 줄과 줄바꿈 그대로 보존)
+                            bodyLines.push(originalLine);
+                        }
+                    } else if (trimmed !== '' && comments.length > 0) {
+                        // 덧글 다음 줄에 기호 없이 텍스트가 이어지면 직전 덧글의 다음 줄로 병합
+                        comments[comments.length - 1].content += '\n' + originalLine;
+                    }
+                }
+
+                // 본문 앞뒤의 불필요한 빈 줄 정리 (중간 빈 줄은 유지)
+                while (bodyLines.length > 0 && bodyLines[0].trim() === '') {
+                    bodyLines.shift();
+                }
+                while (bodyLines.length > 0 && bodyLines[bodyLines.length - 1].trim() === '') {
+                    bodyLines.pop();
+                }
+
+                return {
+                    title,
+                    body: bodyLines.join('\n'),
+                    comments
+                };
+            }
+
+            function renderPreview() {
+                const { title, body, comments } = parseBoardText(inputContent.value);
+
+                const boardName = optBoard.value.trim() || '상담판';
+                const authorNick = optAuthor.value.trim() || '익명';
+                const timeText = optTime.value.trim() || '방금 전';
+                const viewsVal = optViews.value.trim() || '0';
+                const likesVal = optLikes.value.trim() || '0';
+                const useNumbering = optNumbering.checked;
+
+                // 메타 정보 및 제목/본문 출력 (escapeHtml로 안전하게 출력)
+                previewBoard.textContent = boardName;
+                previewAuthor.textContent = authorNick;
+                previewTime.textContent = timeText;
+                previewViews.textContent = viewsVal;
+                previewLikes.textContent = likesVal;
+                previewLikesBtn.textContent = likesVal;
+                previewTitle.innerHTML = escapeHtml(title || '제목을 입력하세요');
+                previewBody.innerHTML = body
+                    ? escapeHtml(body)
+                    : '<span style="color: var(--text-muted);">본문 내용을 입력하세요.</span>';
+                previewCommentCount.textContent = comments.length;
+
+                updateRatioBadge();
+
+                // 덧글 렌더링
+                if (comments.length === 0) {
+                    previewComments.innerHTML = '<div class="empty-comments">아직 작성된 댓글이 없습니다.</div>';
+                    return;
+                }
+
+                let anonNumber = 1;
+                const htmlParts = comments.map((c) => {
+                    const rowClasses = ['comment-row'];
+                    if (c.isAuthor) rowClasses.push('is-author');
+                    if (c.isReply) rowClasses.push('is-reply');
+
+                    const arrowHtml = c.isReply ? '<span class="reply-arrow">↳</span>' : '';
+
+                    let nickHtml = '';
+                    if (c.isAuthor) {
+                        nickHtml = `
+                            ${arrowHtml}
+                            <span class="comment-nick">익명</span>
+                            <span class="author-badge">작성자</span>
+                        `;
+                    } else {
+                        const displayNick = useNumbering ? `${authorNick}${anonNumber++}` : authorNick;
+                        nickHtml = `
+                            ${arrowHtml}
+                            <span class="comment-nick">${escapeHtml(displayNick)}</span>
+                        `;
+                    }
+
+                    return `
+                        <div class="${rowClasses.join(' ')}">
+                            <div class="comment-nick-line">${nickHtml}</div>
+                            <div class="comment-text">${escapeHtml(c.content)}</div>
+                        </div>
+                    `;
+                });
+
+                previewComments.innerHTML = htmlParts.join('');
+            }
+
+            // 테마 전환 이벤트
+            themeBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const targetTheme = btn.dataset.theme;
+                    captureArea.classList.remove('theme-light', 'theme-everytime', 'theme-dark');
+                    captureArea.classList.add(targetTheme);
+
+                    themeBtns.forEach((b) => b.classList.remove('active'));
+                    btn.classList.add('active');
+                });
+            });
+
+            // PNG 이미지 저장 (html2canvas scale: 2)
+            btnDownload.addEventListener('click', async () => {
+                try {
+                    if (typeof html2canvas === 'undefined') {
+                        showToast('이미지 변환 라이브러리를 불러오지 못했습니다.');
+                        return;
+                    }
+                    showToast('고해상도 PNG 이미지를 생성 중입니다...');
+                    const canvas = await html2canvas(captureArea, {
+                        scale: 2,
+                        useCORS: true,
+                        backgroundColor: null
+                    });
+                    const link = document.createElement('a');
+                    const rawTitle = (previewTitle.textContent || '게시글').slice(0, 15).replace(/[^가-힣a-zA-Z0-9]/g, '_');
+                    link.download = `${rawTitle}_캡처.png`;
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                    showToast('PNG 이미지가 저장되었습니다!');
+                } catch (error) {
+                    console.error(error);
+                    showToast('이미지 저장 중 오류가 발생했습니다.');
+                }
+            });
+
+            // 버튼 이벤트 연결
+            btnRandomizeMeta.addEventListener('click', randomizeMeta);
+            btnLoadExample.addEventListener('click', () => {
+                inputContent.value = DEFAULT_EXAMPLE;
+                renderPreview();
+                showToast('초기화했습니다.');
+            });
+
+            // 실시간 입력/변경 이벤트 연결
+            [inputContent, optBoard, optAuthor, optTime, optViews, optLikes, optNumbering].forEach((el) => {
+                el.addEventListener('input', renderPreview);
+                el.addEventListener('change', renderPreview);
+            });
+
+            // 초기 실행: 예시 텍스트 세팅 + 메타 랜덤 생성 + 즉시 렌더링
+            inputContent.value = DEFAULT_EXAMPLE;
+            randomizeMeta();
+        });
+    </script>
+</body>
+</html>
