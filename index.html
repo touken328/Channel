@@ -140,8 +140,8 @@
                     <div id="preview-body" class="board-body">본문 내용을 입력하세요.</div>
 
                     <div class="board-reaction-bar">
-                        <span>👍 <span id="preview-likes-btn">148</span></span>
-                        <span>💬 댓글 <span id="preview-comment-count">0</span></span>
+                        <span class="emoji">👍</span> <span id="preview-likes-btn">148</span>
+                        <span class="emoji">💬 댓글</span> <span id="preview-comment-count">0</span>
                     </div>
 
                     <div id="preview-comments" class="comments-list"></div>
@@ -283,6 +283,15 @@
             // P3 #10: 자모 유니코드 방어 (ㄴ U+3134, ᄂ U+1102, └ U+2514)
             const REPLY_RE = /^(?:[\u3134\u1102]\s*[\u3134\u1102]|\u2514\s*\u2514)\s*(.*)$/;
             const COMMENT_RE = /^(?:[\u3134\u1102]|\u2514)\s*(.*)$/;
+			
+			// 이모지(서로게이트 쌍 + 변이 선택자 포함)를 span으로 감싸 캡처 시 크기 고정
+			function wrapEmojis(escapedText) {
+			// escapeHtml 이후이므로 &amp; 등은 건드리지 않고 이모지만 매칭
+			return escapedText.replace(
+				/([\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{1F1E6}-\u{1F1FF}]+)/gu,
+				'<span class="emoji">$1</span>'
+			);
+}
 
             function parseBoardText(rawText) {
                 const lines = rawText.split(/\r?\n/);
@@ -364,7 +373,7 @@
                 previewLikesBtn.textContent = likesVal;
                 previewTitle.innerHTML = escapeHtml(title || '제목을 입력하세요');
                 previewBody.innerHTML = body
-                    ? escapeHtml(body)
+                    ? wrapEmojis(escapeHtml(body))
                     : '<span style="color: var(--text-muted);">본문 내용을 입력하세요.</span>';
                 previewCommentCount.textContent = comments.length;
 
@@ -401,7 +410,7 @@
                     return `
                         <div class="${rowClasses.join(' ')}">
                             <div class="comment-nick-line">${nickHtml}</div>
-                            <div class="comment-text">${escapeHtml(c.content)}</div>
+                            <div class="comment-text">${wrapEmojis(escapeHtml(c.content))}</div>
                         </div>
                     `;
                 });
@@ -452,12 +461,26 @@
                         useCORS: true,
                         backgroundColor: bgColor,
                         logging: false,
-                        // html2canvas가 지원 못 하는 이모지 폰트 폴백을 안정화
-                        onclone: (clonedDoc) => {
-                            const cloned = clonedDoc.getElementById('capture-area');
-                            if (cloned) cloned.classList.add('is-capturing');
-                        }
-                    });
+    // 이모지/폰트 렌더링 안정화
+    foreignObjectRendering: false,
+    imageTimeout: 0,
+    onclone: (clonedDoc) => {
+        const cloned = clonedDoc.getElementById('capture-area');
+        if (cloned) {
+            cloned.classList.add('is-capturing');
+            // 클론에서도 이모지 크기 고정 (인라인 스타일 강제)
+            cloned.querySelectorAll('.emoji').forEach((el) => {
+                el.style.display = 'inline-block';
+                el.style.fontSize = '1em';
+                el.style.lineHeight = '1';
+                el.style.verticalAlign = 'baseline';
+                el.style.width = 'auto';
+                el.style.height = 'auto';
+                el.style.maxWidth = 'none';
+            });
+        }
+    }
+});
 
                     captureArea.classList.remove('is-capturing');
 
