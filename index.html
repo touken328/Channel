@@ -31,13 +31,14 @@
             <div class="card">
                 <div class="card-header">
                     <span>✒️ 내용 입력</span>
-                    <span class="ratio-badge is-valid">실시간 연동</span>
+					<button type="button" id="btn-clear-content" class="ratio-badge is-valid">내용 지우기</button>
                 </div>
                 <div class="card-body">
                     <textarea id="input-content" placeholder="제목&#10;본문 내용&#10;&#10;ㄴ 덧글 내용&#10;ㄴ 작성자: 작성자 덧글 내용"></textarea>
                     <div class="guide-box">
                         <strong>입력 규칙 안내</strong>
                         <ul>
+                            <li><strong>내용 지우기</strong>로 입력 폼 내용만 삭제 가능</li>
                             <li>첫째 줄(빈 줄 제외) = <strong>제목</strong></li>
                             <li><strong>ㄴ</strong> 또는 <strong>ㄴㄴ</strong>이 나오기 전까지 = <strong>본문</strong> (빈 줄 유지)</li>
                             <li><strong>ㄴ</strong>으로 시작 = 덧글 / <strong>ㄴㄴ</strong>으로 시작 = 대댓글(↳)</li>
@@ -112,6 +113,13 @@
                     </label>
                 </div>
             </div>
+				<div class="guide-box">
+                        <ul>
+                            <li>작성 내용은 실시간 반영</li>
+                            <li><strong>작성시간·수치 랜덤 생성</strong>버튼으로 기본정보 변경</li>
+                            <li><strong>닉네임</strong>은 글/덧글 작성자 일괄 반영</li>
+                        </ul>
+				</div>
 
         </section>
 
@@ -183,6 +191,7 @@
             const likeRatioDisplay = document.getElementById('like-ratio-display');
             const btnRandomizeMeta = document.getElementById('btn-randomize-meta');
             const btnLoadExample = document.getElementById('btn-load-example');
+			const btnClearContent = document.getElementById('btn-clear-content');
             const btnDownload = document.getElementById('btn-download');
             const themeBtns = document.querySelectorAll('.theme-btn');
             const captureArea = document.getElementById('capture-area');
@@ -509,6 +518,12 @@
                 renderPreview();
                 showToast('예시 텍스트를 불러왔습니다.');
             });
+			btnClearContent.addEventListener('click', () => {
+				inputContent.value = '';
+				renderPreview();
+				inputContent.focus();
+				showToast('입력 폼 리셋');
+			});
 
             // P0 #3: input/change 중복 바인딩 제거, rAF로 throttle
             let rafPending = false;
