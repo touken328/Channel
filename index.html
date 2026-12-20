@@ -72,6 +72,21 @@
                             </button>
                         </div>
                     </div>
+					<!-- 게시글 창 폭 선택 -->
+<div>
+    <label>게시글 창 폭</label>
+    <div class="width-grid">
+        <button type="button" class="width-btn" data-width="400" aria-pressed="false">
+            <span>좁게</span>
+        </button>
+        <button type="button" class="width-btn" data-width="500" aria-pressed="false">
+            <span>보통</span>
+        </button>
+        <button type="button" class="width-btn active" data-width="600" aria-pressed="true">
+            <span>넓게</span>
+        </button>
+    </div>
+</div>
 
                     <div class="form-grid-2">
                         <div>
@@ -115,8 +130,8 @@
             </div>
 				<div class="guide-box2">
                         <ul>
-                            <li>작성 내용은 실시간 반영</li>
-                            <li><strong>작성시간·수치 랜덤 생성</strong>버튼으로 기본정보 변경</li>
+                            <li>작성 내용 실시간 반영</li>
+                            <li><strong>작성시간·수치 랜덤 생성</strong>버튼으로 기본 정보 변경</li>
                             <li><strong>닉네임</strong>은 글/덧글 작성자 일괄 반영</li>
                         </ul>
 				</div>
@@ -194,6 +209,7 @@
 			const btnClearContent = document.getElementById('btn-clear-content');
             const btnDownload = document.getElementById('btn-download');
             const themeBtns = document.querySelectorAll('.theme-btn');
+			const widthBtns = document.querySelectorAll('.width-btn');
             const captureArea = document.getElementById('capture-area');
             const toastEl = document.getElementById('toast');
 
@@ -442,6 +458,21 @@
                     btn.setAttribute('aria-pressed', 'true');
                 });
             });
+			
+			// 게시글 창 폭 변경
+widthBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+        const w = parseInt(btn.dataset.width, 10) || 600;
+        captureArea.style.setProperty('--board-width', `${w}px`);
+
+        widthBtns.forEach((b) => {
+            b.classList.remove('active');
+            b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+    });
+});
 
             // P1 #8, #9: 웹폰트 로딩 대기 + 이모지/배경 안정화 캡처
             btnDownload.addEventListener('click', async () => {
@@ -515,6 +546,8 @@
             btnRandomizeMeta.addEventListener('click', randomizeMeta);
             btnLoadExample.addEventListener('click', () => {
                 inputContent.value = DEFAULT_EXAMPLE;
+				captureArea.style.setProperty('--board-width', '600px');
+				randomizeMeta();
                 renderPreview();
                 showToast('예시 텍스트를 불러왔습니다.');
             });
