@@ -18,7 +18,7 @@
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
     background-color: var(--color-bg);
     color: var(--color-txt);
     line-height: 1.5;
@@ -218,6 +218,21 @@ textarea {
     padding-left: 16px;
 }
 
+.guide-box2 {
+    background-color: var(--green-bg);
+    border: 1px solid var(--green-border);
+    color: var(--green-txt);
+    border-radius: 16px;
+    padding: 11px 13px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.guide-box2 ul {
+    margin-top: 4px;
+    padding-left: 16px;
+}
+
 .btn-random {
     background-color: var(--blue-bg);
     border: 1px solid var(--blue-border);
@@ -225,7 +240,7 @@ textarea {
     font-size: 13px;
     font-weight: 700;
     padding: 6px 10px;
-    border-radius: 6px;
+    border-radius: 4px;
     cursor: pointer;
     transition: all 0.15s ease;
     white-space: nowrap;
@@ -487,7 +502,7 @@ textarea {
 }
 
 .board-title {
-    font-size: 20px;
+    font-size: 24px;
     font-weight: 700;
     line-height: 1.38;
     letter-spacing: -0.02em;
@@ -497,7 +512,7 @@ textarea {
 
 .board-author-row {
     margin-top: 10px;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--text-muted);
     display: flex;
     align-items: center;
@@ -512,6 +527,7 @@ textarea {
 .board-body {
     padding: 22px 20px;
     line-height: 1.7;
+    font-size: 18px;
     letter-spacing: -0.02em;
     color: var(--text-primary);
     white-space: pre-wrap;
@@ -527,7 +543,7 @@ textarea {
     align-items: center;
     gap: 16px;
     font-weight: 700;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--text-secondary);
 }
 
@@ -540,6 +556,8 @@ textarea {
     background-color: var(--comment-bg);
     border-bottom: 1px solid var(--comment-border);
     padding: 12px 20px;
+    font-size: 18px;
+    letter-spacing: -0.02em;
 }
 
 .comment-row:last-child {
